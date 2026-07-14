@@ -7,6 +7,10 @@ use Illuminate\Support\Facades\DB;
 
 Route::post('/login', [AuthController::class, 'login']);
 
+Route::options('/{any}', function () {
+    return response()->noContent();
+})->where('any', '.*');
+
 Route::middleware('api.token')->group(function () {
 	Route::get('/me', [AuthController::class, 'me']);
 	// Route::get('/token', [AuthController::class, 'token']);

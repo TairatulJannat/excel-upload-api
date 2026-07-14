@@ -6,17 +6,15 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
+   
     public function register(): void
     {
-        //
+        if (! defined('OCI_DEFAULT')) {
+            define('OCI_DEFAULT', 0);
+        }
     }
 
-    /**
-     * Bootstrap any application services.
-     */
+  
     public function boot(): void
     {
         //

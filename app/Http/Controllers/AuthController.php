@@ -23,6 +23,7 @@ class AuthController extends Controller
             'username' => ['required', 'string'],
             'password' => ['required', 'string'],
         ]);
+        // dd($credentials);
         $apiRequest = $request->is('api/*') || $request->expectsJson();
 
         try {

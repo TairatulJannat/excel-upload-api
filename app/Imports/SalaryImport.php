@@ -43,12 +43,12 @@ class SalaryImport implements ToCollection
                 continue;
             }
 
-            // Skip first row only when it looks like a header row.
+    
             if ($index === 0 && $this->isHeaderRow($row)) {
                 continue;
             }
 
-            // skip empty row
+           
             if ($this->isEmptyRow($row)) {
                 continue;
             }
@@ -56,7 +56,7 @@ class SalaryImport implements ToCollection
             $empName = trim((string)($this->getCellValue($row, 'EMPNAME') ?? ''));
             $actNum = trim((string)($this->getCellValue($row, 'ACTNUM') ?? ''));
 
-            // Guard against shifted columns / malformed rows.
+           
             if ($empName === '' && $actNum === '') {
                 continue;
             }
@@ -73,7 +73,7 @@ class SalaryImport implements ToCollection
                 'REMARKS'  => trim((string)($this->getCellValue($row, 'REMARKS') ?? '')),
             ];
 
-            // batch insert (500 rows)
+       
             if (count($payload) >= 500) {
                 DB::connection($this->connection)->table($this->table)->insert($payload);
                 $payload = [];
@@ -101,14 +101,14 @@ class SalaryImport implements ToCollection
             return null;
         }
 
-        // Excel numeric date
+        
         if (is_numeric($value)) {
             return Carbon::instance(
                 Date::excelToDateTimeObject((float)$value)
             )->startOfDay();
         }
 
-        // String date (example: 1-Jan-2026)
+       
         return Carbon::parse((string)$value)->startOfDay();
     }
 

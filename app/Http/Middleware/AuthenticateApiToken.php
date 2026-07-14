@@ -86,7 +86,6 @@ class AuthenticateApiToken
         }
 
         // Check USER_VALIDATION table for active status
-        // Try multiple formats to handle different storage patterns
         $validation = UserValidation::query()
             ->where(function ($query) use ($normalizedUserCode, $normalizedUserCodeNoLeadingZeros) {
                 $query->whereRaw('UPPER(TRIM(USERCODE)) = ?', [$normalizedUserCode])

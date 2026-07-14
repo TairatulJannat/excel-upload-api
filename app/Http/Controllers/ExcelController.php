@@ -22,6 +22,7 @@ class ExcelController extends Controller
             $file = $request->file('file');
 
             DB::connection('oracle')->transaction(function () use ($file) {
+                DB::connection('oracle')->table('stlbas.emp_sal_trans')->delete();
                 // Let Laravel-Excel auto-detect file type (xlsx/xls).
                 Excel::import(new SalaryImport('oracle'), $file);
             });
@@ -200,7 +201,7 @@ class ExcelController extends Controller
             }
         }
 
-        // Procedure is missing or has an old signature. Redeploy then retry.
+     
         $this->createOrReplaceProcessSalary();
 
         try {
@@ -458,7 +459,7 @@ class ExcelController extends Controller
         try {
             DB::connection('oracle')->transaction(function () {
                 DB::connection('oracle')->table('stlbas.emp_sal_trans')
-                    ->truncate();
+                    ->delete();
             });
 
             return response()->json([
